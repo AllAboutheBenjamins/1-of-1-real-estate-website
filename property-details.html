@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Details — 1 OF 1 PROPERTY</title>
+  <meta name="description" content="Residence interior gallery, architectural specifications, buyer overview, and private viewing scheduling — 1 OF 1 PROPERTY." />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/logo-icon-header.svg" />
+  <style>html,body{background:#000;color:#fff;margin:0}[x-cloak]{display:none!important}</style>
+  <link rel="stylesheet" href="/css/input.css" />
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body x-data="propertyDetailsPage" class="min-h-screen bg-canvas text-white antialiased selection:bg-brand-blue selection:text-white">
+
+  <!-- Global Toast Notification -->
+  <div
+    x-cloak
+    x-show="$store.app.toast.visible"
+    x-transition
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full border border-white/20 bg-surface px-5 py-3 text-xs tracking-[0.14em] text-white shadow-editorial"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="h-2 w-2 rounded-full bg-brand-blue"></span>
+    <span x-text="$store.app.toast.message"></span>
+  </div>
+
+  <!-- =====================================================================
+       UNIFIED HEADER — Get Started + Dropdown Menu + Architectural 26′ Marker
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md" @click.away="$store.app.closeNavMenu()">
+    <div class="relative mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12 lg:py-6">
+      <div class="flex items-center gap-5 sm:gap-7">
+        <a href="./index.html" class="group flex items-center gap-3.5 focus:outline-none" aria-label="1 OF 1 PROPERTY Home">
+          <img src="./assets/icons/logo-icon-header.svg" alt="1 OF 1 PROPERTY Logo" width="44" height="36" class="h-9 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105" />
+          <div class="flex flex-col">
+            <span class="text-[18px] sm:text-[20px] font-semibold leading-[22px] tracking-[4.48px] text-white">1 OF 1</span>
+            <span class="text-[10px] sm:text-[11px] font-medium leading-[12px] tracking-[3.04px] text-white">PROPERTY</span>
+          </div>
+        </a>
+        <div class="hidden items-center gap-5 md:flex">
+          <span class="h-px w-12 bg-muted" aria-hidden="true"></span>
+          <p class="text-[9px] font-medium uppercase leading-[13px] tracking-[1.98px] text-muted">
+            ARCHITECTURE<br />FOR A BRIGHTER TOMORROW
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: ONLY Get Started CTA + Menu Icon Button -->
+      <div class="flex items-center gap-3">
+        <template x-if="!$store.app.currentUser">
+          <a href="./register.html" class="nav-pill-cta px-4 sm:px-5 py-2 text-[9px] sm:text-[10px]">GET STARTED</a>
+        </template>
+        <template x-if="$store.app.currentUser">
+          <div class="flex items-center gap-2">
+            <span class="hidden sm:inline-flex nav-pill border-white/30 bg-surface py-1.5 text-[9px] cursor-default hover:bg-surface hover:text-white">
+              <span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-brand-blue"></span>
+              <span x-text="$store.app.currentUser.name"></span>
+            </span>
+            <button type="button" @click="$store.app.logout()" class="nav-pill px-4 py-2 text-[9px] sm:text-[10px]">SIGN OUT</button>
+          </div>
+        </template>
+
+        <button
+          type="button"
+          @click="$store.app.toggleNavMenu()"
+          :aria-expanded="$store.app.navMenuOpen"
+          aria-controls="site-nav-dropdown"
+          :aria-label="$store.app.navMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-all duration-200 hover:border-white hover:bg-white hover:text-obsidian focus:outline-none focus:ring-2 focus:ring-white/40"
+        >
+          <svg x-show="!$store.app.navMenuOpen" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg x-show="$store.app.navMenuOpen" x-cloak class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Unified Responsive Navigation Dropdown -->
+      <nav
+        id="site-nav-dropdown"
+        aria-label="Site Navigation"
+        x-cloak
+        x-show="$store.app.navMenuOpen"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 -translate-y-2 scale-[0.98]"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 -translate-y-2 scale-[0.98]"
+        class="absolute right-5 top-full z-50 mt-2 w-[calc(100%-2.5rem)] rounded-[14px] border border-white/20 bg-obsidian p-4 shadow-[0_24px_60px_rgba(0,0,0,0.92)] sm:right-8 sm:w-72 lg:right-12"
+      >
+        <p class="px-2 pb-2 text-[9px] font-semibold uppercase tracking-[2.4px] text-muted">Navigation</p>
+        <div class="flex flex-col divide-y divide-white/10">
+          <a href="./index.html#residences" class="flex items-center justify-between px-2 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition hover:text-accent-blue">
+            <span class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] text-accent-blue">01</span>
+              <span>Property</span>
+            </span>
+            <span aria-hidden="true">⟶</span>
+          </a>
+          <a href="./index.html#about-us" class="flex items-center justify-between px-2 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition hover:text-accent-blue">
+            <span class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] text-accent-blue">02</span>
+              <span>About</span>
+            </span>
+            <span aria-hidden="true">⟶</span>
+          </a>
+          <a href="#agent-advisory" @click="$store.app.closeNavMenu()" class="flex items-center justify-between px-2 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition hover:text-accent-blue">
+            <span class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] text-accent-blue">03</span>
+              <span>Contact</span>
+            </span>
+            <span aria-hidden="true">⟶</span>
+          </a>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between border-t border-dashed border-muted/30 pt-3 px-2 text-[10px] uppercase tracking-[1.8px]">
+          <a href="./index.html" class="text-muted transition hover:text-white">&larr; Home</a>
+          <a href="./login.html" class="font-semibold text-white transition hover:text-accent-blue">Sign In ⟶</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Subtle Architectural Dimension-Style Dashed Marker (26′) -->
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12" aria-hidden="true">
+      <div class="arch-dimension-bar">
+        <span class="arch-dimension-tick"></span>
+        <span class="arch-dimension-line"></span>
+        <span class="px-3 font-mono text-[10px] leading-none tracking-[0.22em] text-muted/85">26′</span>
+        <span class="arch-dimension-line"></span>
+        <span class="arch-dimension-tick"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 lg:px-12">
+    <!-- Concise Breadcrumb & Residence Switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-[10px] font-medium uppercase tracking-[2px] text-muted">
+        <a href="./index.html" class="hover:text-white">Home</a>
+        <span>/</span>
+        <span class="text-white" x-text="property ? property.title : 'Loading...'"></span>
+      </nav>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <template x-for="item in properties" :key="item.id">
+          <button
+            type="button"
+            @click="selectProperty(item.id)"
+            :class="property && property.id === item.id ? 'nav-pill nav-pill-active px-3.5 py-1.5 text-[9px]' : 'nav-pill border-white/25 px-3.5 py-1.5 text-[9px]'"
+            x-text="item.title"
+          ></button>
+        </template>
+      </div>
+    </div>
+
+    <!-- SKELETON LOADING STATE -->
+    <div x-show="isLoading" class="mt-8 space-y-6" aria-busy="true">
+      <div class="flex flex-wrap justify-between gap-4 items-end">
+        <div class="space-y-3 w-full max-w-md">
+          <div class="skeleton-shimmer h-4 w-32"></div>
+          <div class="skeleton-shimmer h-12 w-3/4"></div>
+        </div>
+        <div class="skeleton-shimmer h-10 w-40"></div>
+      </div>
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8 space-y-3">
+          <div class="skeleton-shimmer h-[360px] sm:h-[460px] rounded-[10px] w-full"></div>
+          <div class="grid grid-cols-5 gap-3">
+            <div class="skeleton-shimmer h-16 rounded-[6px] w-full"></div>
+            <div class="skeleton-shimmer h-16 rounded-[6px] w-full"></div>
+            <div class="skeleton-shimmer h-16 rounded-[6px] w-full"></div>
+            <div class="skeleton-shimmer h-16 rounded-[6px] w-full"></div>
+            <div class="skeleton-shimmer h-16 rounded-[6px] w-full"></div>
+          </div>
+          <div class="skeleton-shimmer h-24 rounded-[10px] w-full"></div>
+        </div>
+        <div class="lg:col-span-4">
+          <div class="skeleton-shimmer h-[460px] rounded-[10px] w-full"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOADED PROPERTY DETAILS -->
+    <div x-cloak x-show="!isLoading && property" class="mt-7">
+      <!-- Title, Location & Outlined Monospace Price -->
+      <div class="flex flex-col justify-between gap-5 pb-7 sm:flex-row sm:items-end">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5 text-[10px] uppercase tracking-[2px]">
+            <span
+              class="px-2.5 py-1 text-[9px] font-medium tracking-[1.6px] text-white"
+              :class="property.badgeColor === 'crimson' ? 'bg-badge-crimson' : 'bg-brand-blue'"
+              x-text="property.status"
+            ></span>
+            <span class="inline-flex items-center gap-1.5 text-muted">
+              <svg class="h-3.5 w-3.5 text-accent-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span x-text="property.location"></span>
+            </span>
+          </div>
+          <h1 class="mt-2 font-serif text-4xl sm:text-5xl font-normal text-white" x-text="property.title"></h1>
+          <p class="mt-1 text-xs uppercase tracking-[1.8px] text-muted" x-text="property.subtitle"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="price-tag-mono text-[20px] px-4 py-1.5" x-text="property.priceFormatted"></div>
+          <button
+            type="button"
+            @click="$store.app.toggleSaved(property.id, property.title)"
+            class="btn-outline-editorial px-4 py-2.5 text-[10px]"
+          >
+            <span x-text="$store.app.isSaved(property.id) ? 'SAVED' : 'SAVE'"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Grid -->
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+        <!-- LEFT (8 Cols): Interior Gallery + Premium Info Bar + Persuasive Overview -->
+        <div class="lg:col-span-8 space-y-7">
+          <!-- Interactive Exterior & Interior Gallery with Skeleton Shimmer -->
+          <div class="rounded-[12px] border border-border-subtle bg-surface p-3">
+            <div class="relative flex items-center justify-center h-[320px] sm:h-[450px] lg:h-[480px] overflow-hidden rounded-[8px] bg-[#0A0A09]">
+              <!-- Skeleton shimmer while switching gallery photos -->
+              <div x-show="!stageImageLoaded" class="skeleton-shimmer absolute inset-0 z-10" aria-hidden="true"></div>
+
+              <img
+                x-ref="stageImg"
+                :src="currentGalleryImage.src"
+                :alt="currentGalleryImage.caption"
+                @load="stageImageLoaded = true"
+                @error="stageImageLoaded = true"
+                :class="[
+                  currentGalleryImage.isMotion ? 'h-full w-auto max-w-full object-contain' : 'h-full w-full object-cover',
+                  stageImageLoaded ? 'opacity-100' : 'opacity-0'
+                ]"
+                class="relative z-10 transition-opacity duration-300"
+              />
+
+              <button type="button" @click="prevImage()" aria-label="Previous image" class="absolute left-3.5 top-1/2 z-20 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white transition hover:bg-white hover:text-obsidian">&larr;</button>
+              <button type="button" @click="nextImage()" aria-label="Next image" class="absolute right-3.5 top-1/2 z-20 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-black/75 text-white transition hover:bg-white hover:text-obsidian">&rarr;</button>
+
+              <div class="absolute left-3.5 top-3.5 z-20 flex items-center gap-2">
+                <span class="bg-black/80 px-3 py-1 text-[10px] uppercase tracking-[2px] text-white">
+                  <span x-text="'0' + (activeImageIndex + 1)"></span> / <span x-text="'0' + property.gallery.length"></span>
+                </span>
+                <span x-show="currentGalleryImage.isMotion" class="bg-brand-blue px-2.5 py-1 text-[9px] font-medium uppercase tracking-[1.8px] text-white">
+                  TOUR
+                </span>
+              </div>
+
+              <button
+                type="button"
+                @click="openLightbox(activeImageIndex)"
+                class="absolute right-3.5 top-3.5 z-20 rounded-full border border-white/25 bg-black/80 px-3.5 py-1 text-[10px] uppercase tracking-[1.8px] text-white transition hover:bg-white hover:text-obsidian"
+              >
+                Expand ↗
+              </button>
+
+              <div class="absolute inset-x-0 bottom-0 z-20 bg-black/75 px-4 py-2.5 text-xs text-white backdrop-blur-xs">
+                <span x-text="currentGalleryImage.caption"></span>
+              </div>
+            </div>
+
+            <!-- Dynamic Responsive Interior & Exterior Thumbnail Strip -->
+            <div class="mt-3 grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+              <template x-for="(img, idx) in property.gallery" :key="property.id + '-' + idx">
+                <button
+                  type="button"
+                  x-data="imageSkeleton"
+                  @click="setActiveImage(idx)"
+                  :aria-label="'Slide ' + (idx + 1) + ': ' + img.caption"
+                  :class="activeImageIndex === idx ? 'ring-2 ring-brand-blue opacity-100' : 'opacity-55 hover:opacity-100'"
+                  class="relative h-16 overflow-hidden rounded-[6px] bg-surface-input transition"
+                >
+                  <div x-show="!loaded" class="skeleton-shimmer absolute inset-0" aria-hidden="true"></div>
+                  <img :src="img.src" :alt="img.caption" @load="markLoaded()" :class="loaded ? 'opacity-100' : 'opacity-0'" class="h-full w-full object-cover transition-opacity duration-300" loading="lazy" />
+                  <span x-show="img.isMotion" class="absolute bottom-1 right-1 bg-brand-blue px-1.5 py-0.5 text-[7px] font-semibold uppercase tracking-wider text-white">TOUR</span>
+                </button>
+              </template>
+            </div>
+          </div>
+
+          <!-- IMPROVED PREMIUM 6-POINT PROPERTY INFORMATION BAR -->
+          <div class="overflow-hidden rounded-[12px] border border-border-subtle bg-white/10">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-px">
+              <div class="group flex flex-col items-center justify-between gap-2 bg-surface px-2.5 py-4 text-center transition-colors duration-200 hover:bg-surface-input/70">
+                <span class="inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[1.8px] text-muted">
+                  <img src="./assets/icons/icon-bed.svg" alt="" width="14" height="14" class="info-metric-icon h-3.5 w-3.5 opacity-80" aria-hidden="true" />
+                  <span>Bedrooms</span>
+                </span>
+                <p class="font-serif text-2xl sm:text-[26px] leading-8 text-white" x-text="property.bedrooms"></p>
+              </div>
+
+              <div class="group flex flex-col items-center justify-between gap-2 bg-surface px-2.5 py-4 text-center transition-colors duration-200 hover:bg-surface-input/70">
+                <span class="inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[1.8px] text-muted">
+                  <img src="./assets/icons/icon-bath.svg" alt="" width="12" height="12" class="info-metric-icon h-3 w-3 opacity-80" aria-hidden="true" />
+                  <span>Bathrooms</span>
+                </span>
+                <p class="font-serif text-2xl sm:text-[26px] leading-8 text-white" x-text="property.bathrooms"></p>
+              </div>
+
+              <div class="group flex flex-col items-center justify-between gap-2 bg-surface px-2.5 py-4 text-center transition-colors duration-200 hover:bg-surface-input/70">
+                <span class="inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[1.8px] text-muted">
+                  <svg class="info-metric-icon h-3.5 w-3.5 text-accent-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" /></svg>
+                  <span>Interior</span>
+                </span>
+                <p class="font-serif text-xl sm:text-[22px] leading-8 whitespace-nowrap text-white" x-text="property.areaFormatted"></p>
+              </div>
+
+              <div class="group flex flex-col items-center justify-between gap-2 bg-surface px-2.5 py-4 text-center transition-colors duration-200 hover:bg-surface-input/70">
+                <span class="inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[1.8px] text-muted">
+                  <svg class="info-metric-icon h-3.5 w-3.5 text-accent-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 20h18M4 17l4-6 4 4 4-8 4 10" /></svg>
+                  <span>Site / Lot</span>
+                </span>
+                <p class="font-serif text-xl sm:text-[22px] leading-8 whitespace-nowrap text-white" x-text="property.lotSize"></p>
+              </div>
+
+              <div class="group flex flex-col items-center justify-between gap-2 bg-surface px-2.5 py-4 text-center transition-colors duration-200 hover:bg-surface-input/70">
+                <span class="inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[1.8px] text-muted">
+                  <svg class="info-metric-icon h-3.5 w-3.5 text-accent-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                  <span>Built</span>
+                </span>
+                <p class="font-serif text-2xl sm:text-[26px] leading-8 text-white" x-text="property.yearBuilt"></p>
+              </div>
+
+              <div class="group flex flex-col items-center justify-between gap-2 bg-surface px-2.5 py-4 text-center transition-colors duration-200 hover:bg-surface-input/70">
+                <span class="inline-flex items-center gap-1.5 text-[9px] font-medium uppercase tracking-[1.8px] text-muted">
+                  <svg class="info-metric-icon h-3.5 w-3.5 text-accent-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 10v-1" /></svg>
+                  <span>Valuation</span>
+                </span>
+                <p class="font-mono text-[11px] xl:text-xs leading-8 whitespace-nowrap text-white" x-text="property.pricePerSqFt"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PERSUASIVE OVERVIEW, MATERIALS & DIMENSIONS TABS -->
+          <div class="rounded-[12px] border border-border-subtle bg-surface p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+              <div class="flex flex-wrap gap-2" role="tablist">
+                <button type="button" role="tab" @click="activeTab = 'overview'" :class="activeTab === 'overview' ? 'nav-pill nav-pill-active' : 'nav-pill border-white/25'">Overview</button>
+                <button type="button" role="tab" @click="activeTab = 'materials'" :class="activeTab === 'materials' ? 'nav-pill nav-pill-active' : 'nav-pill border-white/25'">Materials</button>
+                <button type="button" role="tab" @click="activeTab = 'dimensions'" :class="activeTab === 'dimensions' ? 'nav-pill nav-pill-active' : 'nav-pill border-white/25'">Dimensions</button>
+              </div>
+              <span class="text-[10px] uppercase tracking-[2px] text-muted" x-text="property.architect + ' · ' + property.orientation"></span>
+            </div>
+
+            <!-- Tab 1: Informative & Persuasive Overview -->
+            <div x-show="activeTab === 'overview'" class="mt-6 space-y-6">
+              <div class="space-y-4">
+                <p class="text-sm leading-[1.85] text-white/90" x-text="property.description"></p>
+                <p class="text-sm leading-[1.85] text-muted-warm" x-text="property.lifestyleNote"></p>
+              </div>
+
+              <!-- Why Consider This Residence (Buyer Value Pillars) -->
+              <div class="grid grid-cols-1 gap-4 border-t border-white/10 pt-5 sm:grid-cols-3">
+                <template x-for="(reason, rIdx) in property.buyerReasons" :key="rIdx">
+                  <div class="rounded-[10px] border border-white/10 bg-obsidian/70 p-4">
+                    <p class="font-mono text-[10px] text-accent-blue" x-text="'0' + (rIdx + 1)"></p>
+                    <h3 class="mt-1.5 text-xs font-semibold uppercase tracking-[1.6px] text-white" x-text="reason.title"></h3>
+                    <p class="mt-1.5 text-xs leading-relaxed text-muted" x-text="reason.text"></p>
+                  </div>
+                </template>
+              </div>
+
+              <!-- Key Features & Lifestyle Highlights -->
+              <div class="border-t border-white/10 pt-5">
+                <h3 class="text-[11px] font-semibold uppercase tracking-[2.2px] text-white">Signature Features &amp; Lifestyle Benefits</h3>
+                <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <template x-for="(feat, fIdx) in property.highlights" :key="fIdx">
+                    <li class="flex items-start gap-2.5 text-xs leading-relaxed text-muted-warm">
+                      <svg class="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                      <span x-text="feat"></span>
+                    </li>
+                  </template>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Tab 2: Materials -->
+            <div x-cloak x-show="activeTab === 'materials'" class="mt-5 divide-y divide-white/10">
+              <template x-for="(mat, mIdx) in property.materials" :key="mIdx">
+                <div class="flex items-center justify-between gap-4 py-3.5 text-xs">
+                  <span class="uppercase tracking-[1.8px] text-muted" x-text="mat.label"></span>
+                  <span class="text-right font-medium text-white" x-text="mat.value"></span>
+                </div>
+              </template>
+            </div>
+
+            <!-- Tab 3: Dimensions -->
+            <div x-cloak x-show="activeTab === 'dimensions'" class="mt-5 divide-y divide-white/10">
+              <template x-for="(dim, dIdx) in property.dimensions" :key="dIdx">
+                <div class="flex items-center justify-between py-3.5 text-xs">
+                  <span class="font-medium text-white" x-text="dim.space"></span>
+                  <span class="text-muted" x-text="dim.size + ' · ' + dim.level"></span>
+                </div>
+              </template>
+            </div>
+          </div>
+
+          <!-- Prominent ABOUT 1 OF 1 PROPERTY Representation Note -->
+          <div class="reveal-on-scroll rounded-[12px] border border-border-subtle bg-surface p-6 sm:p-7">
+            <div class="flex items-center gap-3.5">
+              <span class="h-[2px] w-12 bg-accent-blue" aria-hidden="true"></span>
+              <h2 class="text-sm sm:text-base font-semibold uppercase tracking-[0.26em] text-accent-blue">ABOUT 1 OF 1 PROPERTY</h2>
+            </div>
+            <p class="mt-3 text-sm leading-[1.8] text-muted-warm">
+              Every listing represented by <strong class="font-medium text-white">1 OF 1 PROPERTY</strong> undergoes independent architectural review, transparent condition disclosure, and private partner-led scheduling so buyers evaluate each residence with clarity and zero pressure.
+            </p>
+          </div>
+        </div>
+
+        <!-- RIGHT (4 Cols): Book a Viewing / Contact Agent Sidebar -->
+        <aside id="agent-advisory" class="lg:col-span-4 lg:sticky lg:top-28">
+          <div class="overflow-hidden rounded-[12px] border border-border-subtle bg-surface">
+            <div class="relative h-44 overflow-hidden bg-surface-input">
+              <img :src="advisorMedia" alt="Guided Property Tour" class="h-full w-full object-cover object-[50%_46%] opacity-85" />
+              <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/35 to-transparent"></div>
+              <div class="absolute bottom-3 left-5 right-5 flex items-end justify-between">
+                <h2 class="font-serif text-2xl text-white">Book a Viewing</h2>
+                <span class="text-[10px] uppercase tracking-[1.8px] text-white/80" x-text="property.agent.name"></span>
+              </div>
+            </div>
+
+            <div class="p-6 pt-4">
+              <div class="flex items-center justify-between border-b border-white/10 pb-3 text-xs text-muted">
+                <span x-text="property.agent.role.split('·')[0].trim()"></span>
+                <a :href="'tel:' + property.agent.phone" class="text-white hover:text-accent-blue" x-text="property.agent.phone"></a>
+              </div>
+
+              <!-- Format Toggle -->
+              <div class="mt-4 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  @click="viewingMode = 'in-person'"
+                  :class="viewingMode === 'in-person' ? 'border-white bg-white text-obsidian' : 'border-white/20 bg-surface-input text-white'"
+                  class="rounded-[8px] border py-2 text-[10px] font-medium uppercase tracking-[1.8px] transition"
+                >
+                  In-Person
+                </button>
+                <button
+                  type="button"
+                  @click="viewingMode = 'video'"
+                  :class="viewingMode === 'video' ? 'border-white bg-white text-obsidian' : 'border-white/20 bg-surface-input text-white'"
+                  class="rounded-[8px] border py-2 text-[10px] font-medium uppercase tracking-[1.8px] transition"
+                >
+                  Live Video
+                </button>
+              </div>
+
+              <!-- Unauthenticated State: Directs to Login -->
+              <template x-if="!$store.app.currentUser">
+                <div class="mt-5 space-y-4">
+                  <p class="text-xs leading-relaxed text-muted">
+                    Sign in to schedule a private viewing with <strong class="text-white" x-text="property.agent.name"></strong>.
+                  </p>
+                  <a :href="bookingLoginUrl" class="btn-primary w-full">
+                    <span>BOOK A VIEWING</span>
+                    <span aria-hidden="true">⟶</span>
+                  </a>
+                  <p class="text-center text-[11px] text-muted">
+                    No account? <a href="./register.html" class="text-white underline underline-offset-4 hover:text-accent-blue">Create one</a>
+                  </p>
+                </div>
+              </template>
+
+              <!-- Authenticated State: Streamlined Booking Form -->
+              <template x-if="$store.app.currentUser && !bookingConfirmed">
+                <form @submit.prevent="submitAgentContact()" novalidate class="mt-4 space-y-3">
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label for="viewing-date" class="block text-[10px] uppercase tracking-[1.8px] text-muted">Date *</label>
+                      <input id="viewing-date" type="date" x-model="contactForm.preferredDate" class="input-figma mt-1 py-2" />
+                    </div>
+                    <div>
+                      <label for="viewing-time" class="block text-[10px] uppercase tracking-[1.8px] text-muted">Time</label>
+                      <select id="viewing-time" x-model="contactForm.preferredTime" class="input-figma mt-1 py-2 cursor-pointer">
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="02:30 PM">02:30 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="agent-client-phone" class="block text-[10px] uppercase tracking-[1.8px] text-muted">Phone *</label>
+                    <input id="agent-client-phone" type="tel" x-model="contactForm.phone" @blur="validateContactField('phone')" placeholder="+(968) 7288-1259" class="input-figma mt-1" />
+                    <p x-show="contactErrors.phone" x-text="contactErrors.phone" class="mt-1 text-[11px] text-red-400"></p>
+                  </div>
+
+                  <div>
+                    <label for="agent-client-message" class="block text-[10px] uppercase tracking-[1.8px] text-muted">Note *</label>
+                    <textarea id="agent-client-message" rows="2" x-model="contactForm.message" @blur="validateContactField('message')" class="input-figma mt-1"></textarea>
+                    <p x-show="contactErrors.message" x-text="contactErrors.message" class="mt-1 text-[11px] text-red-400"></p>
+                  </div>
+
+                  <button type="submit" :disabled="isSubmitting" class="btn-primary w-full">
+                    <span x-text="isSubmitting ? 'BOOKING...' : 'CONFIRM VIEWING'"></span>
+                    <span aria-hidden="true">⟶</span>
+                  </button>
+                </form>
+              </template>
+
+              <template x-if="$store.app.currentUser && bookingConfirmed">
+                <div class="mt-5 rounded-[10px] border border-white/15 bg-obsidian p-5">
+                  <div class="flex items-center justify-between">
+                    <span class="bg-brand-blue px-2.5 py-0.5 text-[9px] font-semibold uppercase tracking-[2px] text-white">CONFIRMED</span>
+                    <span class="font-mono text-[11px] text-white" x-text="bookingReference"></span>
+                  </div>
+                  <h3 class="mt-3 font-serif text-2xl text-white">Viewing Scheduled</h3>
+                  <p class="mt-1 text-xs text-muted">
+                    <span x-text="contactForm.preferredDate"></span> at <span x-text="contactForm.preferredTime"></span>
+                  </p>
+                  <button type="button" @click="bookingConfirmed = false" class="btn-outline-editorial mt-4 w-full py-2 text-[10px]">
+                    Modify
+                  </button>
+                </div>
+              </template>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- =================================================================
+           MORE RESIDENCES
+           ================================================================= -->
+      <section class="reveal-on-scroll mt-16 border-t border-white/10 pt-12 pb-6">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-3xl sm:text-4xl text-white">More Residences</h2>
+          <a href="./index.html#residences" class="group inline-flex items-center gap-1.5 text-xs text-white transition hover:text-accent-blue">
+            <span>View All</span>
+            <img src="./assets/icons/arrow-up-right.svg" alt="" width="13" height="13" class="icon-diag-nudge h-3 w-3" aria-hidden="true" />
+          </a>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <template x-for="(rel, relIdx) in relatedProperties" :key="rel.id">
+            <article class="reveal-item group overflow-hidden rounded-[10px] bg-surface transition-all duration-300 hover:-translate-y-1" :style="'--reveal-delay:' + ((relIdx + 1) * 90) + 'ms'">
+              <a :href="'./property-details.html?id=' + rel.id" x-data="imageSkeleton" @click.prevent="selectProperty(rel.id)" class="relative block h-52 overflow-hidden bg-surface-input">
+                <div x-show="!loaded" class="skeleton-shimmer absolute inset-0 z-10" aria-hidden="true"></div>
+                <img :src="rel.primaryImage" :alt="rel.title" @load="markLoaded()" :class="loaded ? 'opacity-100' : 'opacity-0'" class="h-full w-full object-cover transition-all duration-700 group-hover:scale-105" loading="lazy" />
+                <span
+                  class="absolute left-3 top-3 z-20 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[1.6px] text-white"
+                  :class="rel.badgeColor === 'crimson' ? 'bg-badge-crimson' : 'bg-brand-blue'"
+                  x-text="rel.status"
+                ></span>
+              </a>
+              <div class="p-4 flex items-center justify-between">
+                <div>
+                  <p class="text-[9px] uppercase tracking-[2px] text-muted" x-text="rel.location"></p>
+                  <h3 class="mt-1 text-lg text-white" x-text="rel.title"></h3>
+                </div>
+                <div class="price-tag-mono text-xs px-2 py-0" x-text="rel.priceFormatted"></div>
+              </div>
+            </article>
+          </template>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           AGREEMENT INFORMATION SECTION (Below More Residences, Above Footer)
+           ================================================================= -->
+      <section id="agreement-info" class="reveal-on-scroll mt-16 border-t border-dashed border-muted/30 pt-16 pb-12">
+        <div class="reveal-item reveal-delay-1 max-w-3xl">
+          <div class="flex items-center gap-3.5">
+            <span class="h-[2px] w-14 bg-accent-blue" aria-hidden="true"></span>
+            <p class="text-sm sm:text-base lg:text-[18px] font-semibold uppercase tracking-[0.26em] text-accent-blue">AGREEMENT INFORMATION</p>
+          </div>
+          <h2 class="mt-4 font-serif text-4xl sm:text-5xl lg:text-[54px] font-normal leading-[1.06] tracking-[-0.015em] text-white">
+            Viewing, Reservation &amp; Buyer Guidance
+          </h2>
+          <p class="mt-3 text-xs sm:text-sm leading-relaxed text-muted-warm">
+            A clear overview of how private inspections, reservation discussions, and acquisition steps are coordinated with our advisory desk.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <!-- Card 1: Viewing & Booking Process -->
+          <div class="group reveal-item reveal-delay-1 rounded-[12px] border border-border-subtle bg-surface p-6 transition-all duration-300 hover:border-white/30 hover:-translate-y-0.5">
+            <div class="section-icon-badge flex h-10 w-10 items-center justify-center rounded-full border border-accent-blue/40 bg-accent-blue/10 text-accent-blue">
+              <svg class="section-icon-svg h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-xs font-semibold uppercase tracking-[2px] text-white">Viewing &amp; Inspection Process</h3>
+            <p class="mt-2.5 text-xs leading-[1.75] text-muted">
+              Private in-person and live video viewings are arranged strictly by appointment through your assigned 1 OF 1 advisor. Property specifications and inspection disclosures are shared during qualified walkthroughs.
+            </p>
+          </div>
+
+          <!-- Card 2: Reservation Terms -->
+          <div class="group reveal-item reveal-delay-2 rounded-[12px] border border-border-subtle bg-surface p-6 transition-all duration-300 hover:border-white/30 hover:-translate-y-0.5">
+            <div class="section-icon-badge section-icon-badge-2 flex h-10 w-10 items-center justify-center rounded-full border border-accent-blue/40 bg-accent-blue/10 text-accent-blue">
+              <svg class="section-icon-svg h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-xs font-semibold uppercase tracking-[2px] text-white">Reservation &amp; Offer Terms</h3>
+            <p class="mt-2.5 text-xs leading-[1.75] text-muted">
+              Submitting a viewing request does not obligate you to purchase or reserve a property. Written offers, reservation periods, and any deposit conditions are reviewed and agreed upon directly between buyer and seller.
+            </p>
+          </div>
+
+          <!-- Card 3: Payment & Closing Arrangements -->
+          <div class="group reveal-item reveal-delay-3 rounded-[12px] border border-border-subtle bg-surface p-6 transition-all duration-300 hover:border-white/30 hover:-translate-y-0.5">
+            <div class="section-icon-badge section-icon-badge-3 flex h-10 w-10 items-center justify-center rounded-full border border-accent-blue/40 bg-accent-blue/10 text-accent-blue">
+              <svg class="section-icon-svg h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="mt-4 text-xs font-semibold uppercase tracking-[2px] text-white">Payment &amp; Closing Arrangements</h3>
+            <p class="mt-2.5 text-xs leading-[1.75] text-muted">
+              Accepted payment structures, financing verification, title review, and handover timelines are confirmed with your advisor and respective legal or escrow representatives before executing any binding contract.
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-6 text-[11px] leading-relaxed text-stone">
+          Information shown on this page is for general buyer guidance. All final terms, schedules, and payment arrangements are governed solely by the formal written purchase agreement signed by the parties.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <!-- FULLSCREEN LIGHTBOX -->
+  <div x-cloak x-show="lightboxOpen && property" x-transition.opacity class="fixed inset-0 z-50 flex flex-col justify-between bg-black/95 p-4 sm:p-8 text-white" role="dialog" aria-modal="true">
+    <div class="flex items-center justify-between">
+      <span class="text-xs uppercase tracking-[2px]" x-text="property ? property.title : ''"></span>
+      <button type="button" @click="closeLightbox()" class="nav-pill">Close (Esc)</button>
+    </div>
+    <div class="relative my-auto flex max-h-[75vh] items-center justify-center">
+      <button type="button" @click="prevImage()" class="absolute left-2 sm:left-6 z-10 rounded-full border border-white/25 bg-black/80 p-3">&larr;</button>
+      <img :src="currentGalleryImage.src" :alt="currentGalleryImage.caption" class="max-h-[72vh] max-w-full object-contain" />
+      <button type="button" @click="nextImage()" class="absolute right-2 sm:right-6 z-10 rounded-full border border-white/25 bg-black/80 p-3">&rarr;</button>
+    </div>
+    <div class="text-center text-xs text-muted" x-text="currentGalleryImage.caption"></div>
+  </div>
+
+  <!-- =====================================================================
+       COMPLETE FOOTER (Matched to Landing Page — Figma node 18:354)
+       ===================================================================== -->
+  <footer class="mt-10 border-t border-dashed border-border-dashed bg-obsidian font-footer">
+    <div class="mx-auto max-w-[1160px] px-5 pt-20 pb-14 sm:px-8">
+      <div class="grid grid-cols-1 gap-12 sm:grid-cols-3">
+        <div>
+          <h3 class="text-[15px] font-bold uppercase tracking-[2.4px] text-white">QUICK LINKS</h3>
+          <ul class="mt-6 space-y-4 text-[14px] tracking-[2px] text-white/90">
+            <li><a href="./index.html#residences" class="hover:text-accent-blue transition">Blogs</a></li>
+            <li><a href="./index.html#about-us" class="hover:text-accent-blue transition">Benefits for Customers</a></li>
+            <li><a href="./index.html#reviews" class="hover:text-accent-blue transition">Why buy from us?</a></li>
+            <li><a href="#agreement-info" class="hover:text-accent-blue transition">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-[15px] font-bold uppercase tracking-[2.4px] text-white">HELP &amp; SUPPORT</h3>
+          <ul class="mt-6 space-y-4 text-[14px] tracking-[2px] text-white/90">
+            <li><a href="#agent-advisory" class="hover:text-accent-blue transition">Services</a></li>
+            <li><a href="mailto:1of1property@gmail.com" class="hover:text-accent-blue transition">Email Support</a></li>
+            <li><a href="./index.html#contact" class="hover:text-accent-blue transition">Submit Feedback</a></li>
+            <li><a href="tel:+96872881259" class="hover:text-accent-blue transition">Call Center</a></li>
+          </ul>
+        </div>
+
+        <div class="flex items-start gap-6 sm:justify-end">
+          <p class="pt-6 text-xs font-medium text-white">Connect with us</p>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="./index.html#contact" aria-label="Facebook" class="social-icon-link">
+              <img src="./assets/icons/social-facebook.svg" alt="Facebook" width="40" height="40" class="h-10 w-10" />
+            </a>
+            <a href="./index.html#contact" aria-label="LinkedIn" class="social-icon-link">
+              <img src="./assets/icons/social-linkedin.svg" alt="LinkedIn" width="40" height="40" class="h-10 w-10" />
+            </a>
+            <a href="./index.html#contact" aria-label="X Twitter" class="social-icon-link">
+              <img src="./assets/icons/social-x.svg" alt="X" width="40" height="40" class="h-10 w-10" />
+            </a>
+            <a href="./index.html#contact" aria-label="Instagram" class="social-icon-link">
+              <img src="./assets/icons/social-instagram.svg" alt="Instagram" width="40" height="40" class="h-10 w-10" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 text-center">
+        <p class="text-[10px] uppercase tracking-[2.4px] text-stone">
+          &copy; 2026 &middot; ARCHITECTURE / PRIVACY POLICY / TERMS &amp; CONDITIONS
+        </p>
+      </div>
+    </div>
+
+    <!-- Dashed Bottom Divider + Brand Signature Bar -->
+    <div class="border-t border-dashed border-muted/35">
+      <div class="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-8 px-5 py-12 sm:px-8 lg:flex-row lg:items-center">
+        <a href="./index.html" class="flex items-center gap-5">
+          <img
+            src="./assets/icons/logo-icon-footer.svg"
+            alt="1 OF 1 PROPERTY Emblem"
+            width="78"
+            height="78"
+            class="h-16 w-16 sm:h-[74px] sm:w-[74px] shrink-0"
+          />
+          <div class="flex flex-col">
+            <span class="text-[32px] sm:text-[38px] font-semibold leading-[38px] tracking-[4.48px] text-white">1 OF 1</span>
+            <span class="mt-1 text-[18px] sm:text-[21px] font-medium leading-[16px] tracking-[3.04px] text-white">PROPERTY</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-5">
+          <span class="hidden sm:block h-px w-12 bg-muted" aria-hidden="true"></span>
+          <p class="text-[12px] sm:text-[13px] font-medium uppercase leading-[18px] tracking-[1.98px] text-muted">
+            ARCHITECTURE<br />
+            FOR A BRIGHTER TOMORROW
+          </p>
+        </div>
+
+        <p class="max-w-[300px] text-[13px] leading-[19.5px] tracking-[0.8px] text-muted">
+          Curated architectural residences shaped by natural light, raw stone, and lasting human value.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

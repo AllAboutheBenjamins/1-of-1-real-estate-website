@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1 OF 1 PROPERTY — Architecture for a Brighter Tomorrow</title>
+  <meta name="description" content="1 OF 1 PROPERTY — Curated architectural residences shaped by natural light, raw stone, and lasting human value." />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/logo-icon-header.svg" />
+  <link rel="preload" as="image" type="image/webp" href="./assets/video/hero-section-trimmed.webp" fetchpriority="high" />
+  <style>html,body{background:#000;color:#fff;margin:0}[x-cloak]{display:none!important}#site-preloader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#000}</style>
+  <noscript><style>#site-preloader{display:none!important}</style></noscript>
+  <link rel="stylesheet" href="/css/input.css" />
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body x-data="landingPage" class="min-h-screen bg-canvas text-white antialiased selection:bg-brand-blue selection:text-white">
+
+  <!-- Isolated Initial Page Preloader (Landing Page Only) -->
+  <div id="site-preloader" class="site-preloader" role="status" aria-label="Loading 1 OF 1 PROPERTY">
+    <!-- From Uiverse.io by aryamitra06 -->
+    <div class="loader">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('site-preloader');
+      if (!el) return;
+      var dismissed = false;
+      var start = Date.now();
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var minMs = reduced ? 150 : 1250;
+      function dismiss() {
+        if (dismissed) return;
+        dismissed = true;
+        var wait = Math.max(0, minMs - (Date.now() - start));
+        window.setTimeout(function () {
+          el.classList.add('is-hidden');
+          window.setTimeout(function () {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, 520);
+        }, wait);
+      }
+      if (document.readyState === 'complete') {
+        dismiss();
+      } else {
+        window.addEventListener('load', dismiss, { once: true });
+        document.addEventListener('DOMContentLoaded', function () {
+          window.setTimeout(dismiss, reduced ? 160 : 1350);
+        }, { once: true });
+      }
+      window.setTimeout(dismiss, 3200); 
+    })();
+  </script>
+
+  <!-- Global Toast Notification -->
+  <div
+    x-cloak
+    x-show="$store.app.toast.visible"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0 translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100 translate-y-0"
+    x-transition:leave-end="opacity-0 translate-y-2"
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full border border-white/20 bg-surface px-5 py-3 text-xs tracking-[0.14em] text-white shadow-editorial"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="h-2 w-2 rounded-full bg-brand-blue"></span>
+    <span x-text="$store.app.toast.message"></span>
+  </div>
+
+  <!-- =====================================================================
+       HEADER — Get Started + Clean Dropdown Menu + Architectural 26′ Marker
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-canvas/95 backdrop-blur-md" @click.away="$store.app.closeNavMenu()">
+    <div class="relative mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 sm:px-8 lg:px-12 lg:py-6">
+      <!-- Left: Edited 1 OF 1 Brand Logo + Tagline -->
+      <div class="flex items-center gap-5 sm:gap-7">
+        <a href="./index.html" class="group flex items-center gap-3.5 focus:outline-none" aria-label="1 OF 1 PROPERTY Home">
+          <img
+            src="./assets/icons/logo-icon-header.svg"
+            alt="1 OF 1 PROPERTY Logo"
+            width="44"
+            height="36"
+            class="h-9 w-auto shrink-0 transition-transform duration-300 group-hover:scale-105"
+          />
+          <div class="flex flex-col">
+            <span class="text-[18px] sm:text-[20px] font-semibold leading-[22px] tracking-[4.48px] text-white">1 OF 1</span>
+            <span class="text-[10px] sm:text-[11px] font-medium leading-[12px] tracking-[3.04px] text-white">PROPERTY</span>
+          </div>
+        </a>
+
+        <div class="hidden items-center gap-5 md:flex">
+          <span class="h-px w-12 bg-muted" aria-hidden="true"></span>
+          <p class="text-[9px] font-medium uppercase leading-[13px] tracking-[1.98px] text-muted">
+            ARCHITECTURE<br />
+            FOR A BRIGHTER TOMORROW
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: ONLY Get Started CTA + Menu Icon Button -->
+      <div class="flex items-center gap-3">
+        <template x-if="!$store.app.currentUser">
+          <a href="./register.html" class="nav-pill-cta px-4 sm:px-5 py-2 text-[9px] sm:text-[10px]">GET STARTED</a>
+        </template>
+        <template x-if="$store.app.currentUser">
+          <div class="flex items-center gap-2">
+            <span class="hidden sm:inline-flex nav-pill border-white/30 bg-surface py-1.5 text-[9px] cursor-default hover:bg-surface hover:text-white">
+              <span class="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-brand-blue"></span>
+              <span x-text="$store.app.currentUser.name"></span>
+            </span>
+            <button type="button" @click="$store.app.logout()" class="nav-pill px-4 py-2 text-[9px] sm:text-[10px]">SIGN OUT</button>
+          </div>
+        </template>
+
+        <button
+          type="button"
+          @click="$store.app.toggleNavMenu()"
+          :aria-expanded="$store.app.navMenuOpen"
+          aria-controls="site-nav-dropdown"
+          :aria-label="$store.app.navMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/40 text-white transition-all duration-200 hover:border-white hover:bg-white hover:text-obsidian focus:outline-none focus:ring-2 focus:ring-white/40"
+        >
+          <svg x-show="!$store.app.navMenuOpen" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg x-show="$store.app.navMenuOpen" x-cloak class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Unified Responsive Navigation Dropdown Menu (Property, About, Contact + Quick Links) -->
+      <nav
+        id="site-nav-dropdown"
+        aria-label="Site Navigation"
+        x-cloak
+        x-show="$store.app.navMenuOpen"
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 -translate-y-2 scale-[0.98]"
+        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+        x-transition:leave-end="opacity-0 -translate-y-2 scale-[0.98]"
+        class="absolute right-5 top-full z-50 mt-2 w-[calc(100%-2.5rem)] rounded-[14px] border border-white/20 bg-obsidian p-4 shadow-[0_24px_60px_rgba(0,0,0,0.92)] sm:right-8 sm:w-72 lg:right-12"
+      >
+        <p class="px-2 pb-2 text-[9px] font-semibold uppercase tracking-[2.4px] text-muted">Navigation</p>
+        <div class="flex flex-col divide-y divide-white/10">
+          <a href="#residences" @click="$store.app.closeNavMenu()" class="flex items-center justify-between px-2 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition hover:text-accent-blue">
+            <span class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] text-accent-blue">01</span>
+              <span>Property</span>
+            </span>
+            <span aria-hidden="true">⟶</span>
+          </a>
+          <a href="#about-us" @click="$store.app.closeNavMenu()" class="flex items-center justify-between px-2 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition hover:text-accent-blue">
+            <span class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] text-accent-blue">02</span>
+              <span>About</span>
+            </span>
+            <span aria-hidden="true">⟶</span>
+          </a>
+          <a href="#contact" @click="$store.app.closeNavMenu()" class="flex items-center justify-between px-2 py-3 text-xs font-medium uppercase tracking-[0.2em] text-white transition hover:text-accent-blue">
+            <span class="flex items-center gap-2.5">
+              <span class="font-mono text-[10px] text-accent-blue">03</span>
+              <span>Contact</span>
+            </span>
+            <span aria-hidden="true">⟶</span>
+          </a>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between border-t border-dashed border-muted/30 pt-3 px-2 text-[10px] uppercase tracking-[1.8px]">
+          <a href="./property-details.html" class="text-muted transition hover:text-white">Featured Dossier</a>
+          <a href="./login.html" class="font-semibold text-white transition hover:text-accent-blue">Sign In ⟶</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Subtle Architectural Dimension-Style Dashed Marker (26′) Beneath Header -->
+    <div class="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12" aria-hidden="true">
+      <div class="arch-dimension-bar">
+        <span class="arch-dimension-tick"></span>
+        <span class="arch-dimension-line"></span>
+        <span class="px-3 font-mono text-[10px] leading-none tracking-[0.22em] text-muted/85">26′</span>
+        <span class="arch-dimension-line"></span>
+        <span class="arch-dimension-tick"></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO SECTION (Figma Bento Grid + New Landscape Animated WebP 480x266)
+         ===================================================================== -->
+    <section class="mx-auto max-w-[1440px] px-5 pt-8 pb-8 sm:px-8 lg:px-12 lg:pt-12">
+      <!-- Top Row -->
+      <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
+        <!-- Top-Left: Display Serif Headline + Subtitle + Cobalt Pill CTA -->
+        <div class="lg:col-span-5 flex flex-col justify-between py-2">
+          <div>
+            <h1 class="hero-display-title text-[3.75rem] sm:text-[5rem] xl:text-[6rem] uppercase text-white">
+              HOMES<br />
+              SHAPED<br />
+              BY LIGHT.
+            </h1>
+
+            <p class="mt-5 text-[12px] font-medium uppercase leading-[16px] tracking-[2.4px] text-muted max-w-[320px]">
+              EXCEPTIONAL RESIDENCES FOR<br />
+              A MORE HUMAN TOMORROW.
+            </p>
+          </div>
+
+          <div class="mt-8 lg:mt-10">
+            <a href="#contact" class="btn-primary w-full sm:w-[310px]">
+              <span>BOOK A VIEWING</span>
+              <span aria-hidden="true" class="icon-arrow-nudge text-sm leading-none">⟶</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Top-Right: Losslessly Trimmed Animated WebP (702x396, 2,324 frames @ ~30fps / 77.544s, replays cleanly without outro) -->
+        <div
+          x-data="imageSkeleton"
+          class="lg:col-span-7 relative overflow-hidden bg-surface-input aspect-[702/396] w-full lg:self-center"
+        >
+          <!-- Background shimmer behind progressive animated WebP stream (stops once download completes) -->
+          <div x-show="!loaded" class="skeleton-shimmer pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
+
+          <!-- Native <img> renders progressive RIFF/WEBP frames 1..2,324 and loops infinitely without cutting quality -->
+          <img
+            id="hero-showcase-media"
+            src="./assets/video/hero-section-trimmed.webp"
+            alt="1 OF 1 PROPERTY — Architectural Hero Showcase"
+            width="702"
+            height="396"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            @load="markLoaded()"
+            style="transform: translateZ(0);"
+            class="relative z-10 block h-full w-full object-contain"
+          />
+
+          <!-- Subtle Right Gradient for Caption Legibility -->
+          <div
+            class="pointer-events-none absolute inset-0 z-10"
+            style="background: linear-gradient(72deg, rgba(255,255,255,0) 5%, rgba(14,14,13,0) 68%, rgba(14,14,13,0.72) 92%);"
+          ></div>
+
+          <!-- Top-Right Floating Caption: PLACES / PEOPLE / BELONG + Blue Vertical Divider -->
+          <div class="absolute right-5 top-5 sm:right-7 sm:top-7 z-20 flex items-start gap-3 px-2 py-1">
+            <img
+              src="./assets/icons/vertical-divider-blue.svg"
+              alt=""
+              width="2"
+              height="44"
+              class="h-[44px] w-px shrink-0"
+              aria-hidden="true"
+            />
+            <p class="text-[9px] font-medium uppercase leading-[14px] tracking-[2.16px] text-muted">
+              PLACES<br />
+              PEOPLE<br />
+              BELONG
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Row -->
+      <div class="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
+        <!-- Bottom-Left: Interior Living Room -->
+        <a
+          href="./property-details.html?id=olive-courtyard-house"
+          x-data="imageSkeleton"
+          class="lg:col-span-5 relative overflow-hidden bg-surface-input h-[220px] sm:h-[240px] block group"
+        >
+          <div x-show="!loaded" class="skeleton-shimmer absolute inset-0 z-10" aria-hidden="true"></div>
+          <img
+            :src="heroMedia.courtyardLiving"
+            alt="Elevated Living Naturally — Double-height marble living room"
+            @load="markLoaded()"
+            :class="loaded ? 'opacity-100' : 'opacity-0'"
+            class="h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.03]"
+          />
+          <div
+            class="pointer-events-none absolute inset-0 z-10"
+            style="background: linear-gradient(121deg, rgba(14,14,13,0.78) 12%, rgba(14,14,13,0) 52%, rgba(14,14,13,0) 96%);"
+          ></div>
+          <div class="absolute left-6 top-4 z-20 flex items-start gap-4 py-1">
+            <span class="h-[44px] w-px shrink-0 bg-accent-blue" aria-hidden="true"></span>
+            <p class="text-[9px] font-medium uppercase leading-[14px] tracking-[2.16px] text-muted">
+              ELEVATED<br />
+              LIVING<br />
+              NATURALLY
+            </p>
+          </div>
+        </a>
+
+        <!-- Bottom-Center: 24 RESIDENCES | 09 DESIGN AWARDS -->
+        <div class="lg:col-span-4 flex items-center justify-center py-4 lg:h-[240px]">
+          <div class="grid w-full grid-cols-2 divide-x divide-ivory/15 text-center">
+            <div class="px-4 py-2">
+              <p class="stat-serif-number text-7xl sm:text-[96px] text-white">24</p>
+              <p class="mt-5 text-[10px] font-medium uppercase tracking-[2.4px] text-white">RESIDENCES</p>
+            </div>
+            <div class="px-4 py-2">
+              <p class="stat-serif-number text-7xl sm:text-[96px] text-white">09</p>
+              <p class="mt-5 text-[10px] font-medium uppercase tracking-[2.4px] text-white">DESIGN AWARDS</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom-Right: Sunset Villa Vertical Photo + Stacked Word List -->
+        <div class="lg:col-span-3 grid grid-cols-12 gap-4 items-center">
+          <a
+            href="./property-details.html?id=alba-cliffside-villa"
+            x-data="imageSkeleton"
+            class="col-span-7 relative h-[220px] sm:h-[240px] overflow-hidden bg-surface-input block group"
+          >
+            <div x-show="!loaded" class="skeleton-shimmer absolute inset-0 z-10" aria-hidden="true"></div>
+            <img
+              :src="heroMedia.sunsetVilla"
+              alt="Sunset Dreams — Ocean-view cliffside villa"
+              @load="markLoaded()"
+              :class="loaded ? 'opacity-100' : 'opacity-0'"
+              class="h-full w-full object-cover transition-all duration-700 group-hover:scale-105"
+            />
+          </a>
+          <div class="col-span-5 flex flex-col justify-center pl-1">
+            <ul class="space-y-1.5 text-[10px] font-medium uppercase tracking-[2.4px] text-muted-warm">
+              <li>LIGHT</li>
+              <li>SPACE</li>
+              <li>PEOPLE</li>
+              <li>PLACE</li>
+              <li>LONGER</li>
+              <li>LIVES</li>
+            </ul>
+            <span class="mt-3.5 block h-px w-8 bg-ivory/35" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         STATS SECTION (Figma node 83:7 — 3 Columns with Electric-Blue Icons)
+         ===================================================================== -->
+    <section id="highlights" class="reveal-on-scroll mx-auto max-w-[820px] px-5 py-20 sm:px-8 lg:py-28">
+      <div class="grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-ivory/15 text-center">
+        <div class="stat-card-group reveal-item reveal-delay-1 flex flex-col items-center px-6">
+          <img src="./assets/icons/stat-anniversary.svg" alt="" width="64" height="64" class="stat-icon-motion h-[64px] w-auto object-contain" aria-hidden="true" />
+          <h2 class="mt-6 text-[12px] font-semibold uppercase leading-[16px] tracking-[2.4px] text-white">
+            12+ YEARS<br />LOCAL EXPERTISE
+          </h2>
+          <p class="mt-3 text-[10px] font-medium capitalize leading-[15px] tracking-[1px] text-muted max-w-[170px]">
+            Serving Muscat &amp; surrounding areas
+          </p>
+        </div>
+
+        <div class="stat-card-group reveal-item reveal-delay-2 flex flex-col items-center px-6">
+          <img src="./assets/icons/stat-sell-tag.svg" alt="" width="60" height="60" class="stat-icon-motion h-[60px] w-auto object-contain" aria-hidden="true" />
+          <h2 class="mt-6 text-[12px] font-semibold uppercase leading-[16px] tracking-[2.4px] text-white">
+            18 DAYS SPEED &amp;<br />EFFICIENCY
+          </h2>
+          <p class="mt-3 text-[10px] font-medium capitalize leading-[15px] tracking-[1px] text-muted max-w-[170px]">
+            Average time to sell or lease
+          </p>
+        </div>
+
+        <div class="stat-card-group reveal-item reveal-delay-3 flex flex-col items-center px-6">
+          <img src="./assets/icons/stat-handshake.svg" alt="" width="62" height="62" class="stat-icon-motion h-[62px] w-auto object-contain" aria-hidden="true" />
+          <h2 class="mt-6 text-[12px] font-semibold uppercase leading-[16px] tracking-[2.4px] text-white">
+            4.9 / 5★ TRUST &amp;<br />SATISFACTION
+          </h2>
+          <p class="mt-3 text-[10px] font-medium capitalize leading-[15px] tracking-[1px] text-muted max-w-[180px]">
+            Rating from 500+ happy homeowners
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CATEGORY SEARCH, FILTER BAR & PROPERTY CARDS GRID (Figma node 18:77)
+         ===================================================================== -->
+    <section id="residences" class="mx-auto max-w-[1440px] px-5 pb-20 sm:px-8 lg:px-12 lg:pb-28">
+      <!-- Minimal Search & Filter Bar -->
+      <div class="reveal-on-scroll rounded-[15px] border border-border-subtle bg-surface p-4 sm:px-5 sm:py-5">
+        <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div class="relative w-full md:max-w-[720px]">
+            <input
+              id="property-search-input"
+              type="search"
+              aria-label="Search residence or location"
+              x-model.debounce.200ms="searchQuery"
+              placeholder="Search residence or location..."
+              class="input-figma pr-11 py-2.5"
+            />
+            <img src="./assets/icons/search-sparkle.svg" alt="" width="20" height="20" class="icon-sparkle-animated pointer-events-none absolute right-3.5 top-1/2 h-5 w-5" aria-hidden="true" />
+          </div>
+
+          <div class="flex items-center justify-end gap-7 pr-1">
+            <button
+              type="button"
+              @click="toggleFilterPanel()"
+              class="group inline-flex items-center gap-2 text-xs text-muted transition hover:text-white focus:outline-none"
+              :aria-expanded="filterPanelOpen"
+            >
+              <span>Filter</span>
+              <span x-show="activeFilterCount > 0" x-cloak x-text="'(' + activeFilterCount + ')'" class="text-accent-blue font-semibold"></span>
+              <img src="./assets/icons/filter-icon.svg" alt="" width="15" height="15" class="h-[15px] w-[15px] transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              @click="resetFilters()"
+              class="group inline-flex items-center gap-1.5 text-xs text-white transition hover:text-accent-blue focus:outline-none"
+            >
+              <span>View All</span>
+              <img src="./assets/icons/arrow-up-right.svg" alt="" width="13" height="13" class="icon-diag-nudge h-[13px] w-[13px]" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Filter Controls Tray -->
+        <div
+          x-cloak
+          x-show="filterPanelOpen"
+          x-transition:enter="transition ease-out duration-200"
+          x-transition:enter-start="opacity-0 -translate-y-1"
+          x-transition:enter-end="opacity-100 translate-y-0"
+          x-transition:leave="transition ease-in duration-150"
+          x-transition:leave-start="opacity-100 translate-y-0"
+          x-transition:leave-end="opacity-0 -translate-y-1"
+          class="mt-4 grid grid-cols-1 gap-4 border-t border-white/10 pt-4 sm:grid-cols-2 lg:grid-cols-12 items-center"
+        >
+          <div class="lg:col-span-5 flex flex-wrap items-center gap-2">
+            <button type="button" @click="setCategory('all')" :class="selectedType === 'all' && !savedOnly ? 'nav-pill nav-pill-active px-3.5 py-1.5' : 'nav-pill px-3.5 py-1.5'">All</button>
+            <button type="button" @click="setCategory('Villa')" :class="selectedType === 'Villa' && !savedOnly ? 'nav-pill nav-pill-active px-3.5 py-1.5' : 'nav-pill px-3.5 py-1.5'">Villas</button>
+            <button type="button" @click="setCategory('Modern Residence')" :class="selectedType === 'Modern Residence' && !savedOnly ? 'nav-pill nav-pill-active px-3.5 py-1.5' : 'nav-pill px-3.5 py-1.5'">Modern</button>
+            <button type="button" @click="setCategory('Coastal Estate')" :class="selectedType === 'Coastal Estate' && !savedOnly ? 'nav-pill nav-pill-active px-3.5 py-1.5' : 'nav-pill px-3.5 py-1.5'">Coastal</button>
+            <button type="button" @click="toggleSavedFilter()" :class="savedOnly ? 'nav-pill border-brand-blue bg-brand-blue text-white px-3.5 py-1.5' : 'nav-pill px-3.5 py-1.5'">
+              Saved (<span x-text="$store.app.savedCount"></span>)
+            </button>
+          </div>
+
+          <div class="lg:col-span-3">
+            <select aria-label="Filter by price" x-model="priceFilter" @change="triggerFilterLoading()" class="input-figma cursor-pointer">
+              <option value="all">All Prices</option>
+              <option value="under-5m">Under $5,000,000</option>
+              <option value="5m-7m">$5M – $7M</option>
+              <option value="above-7m">Above $7,000,000</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <select aria-label="Filter by bedrooms" x-model="minBeds" @change="triggerFilterLoading()" class="input-figma cursor-pointer">
+              <option value="0">Any Beds</option>
+              <option value="3">3+ Beds</option>
+              <option value="4">4+ Beds</option>
+              <option value="5">5+ Beds</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-2">
+            <select aria-label="Sort residences" x-model="sortBy" @change="triggerFilterLoading()" class="input-figma cursor-pointer">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="area-desc">Largest Area</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- SKELETON LOADING GRID -->
+      <div
+        x-show="isLoading"
+        class="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3"
+        aria-busy="true"
+        aria-label="Loading curated residences"
+      >
+        <template x-for="n in 6" :key="n">
+          <div class="overflow-hidden rounded-[10px] bg-surface">
+            <div class="skeleton-shimmer h-[288px] w-full"></div>
+            <div class="p-5 space-y-3">
+              <div class="skeleton-shimmer h-7 w-28"></div>
+              <div class="flex justify-between">
+                <div class="skeleton-shimmer h-3 w-28"></div>
+                <div class="skeleton-shimmer h-3 w-16"></div>
+              </div>
+              <div class="skeleton-shimmer h-7 w-2/3"></div>
+              <div class="flex justify-between border-t border-ivory/10 pt-3">
+                <div class="skeleton-shimmer h-4 w-36"></div>
+                <div class="skeleton-shimmer h-4 w-16"></div>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <!-- 6-CARD MINIMALIST PROPERTY GRID (with per-image skeleton loading) -->
+      <div
+        x-cloak
+        x-show="!isLoading"
+        class="mt-10 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2 lg:grid-cols-3"
+      >
+        <template x-for="item in filteredProperties" :key="item.id">
+          <article class="group overflow-hidden rounded-[10px] bg-surface transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-card">
+            <div x-data="imageSkeleton" class="relative h-[288px] overflow-hidden bg-surface-input">
+              <div x-show="!loaded" class="skeleton-shimmer absolute inset-0 z-10" aria-hidden="true"></div>
+              <a :href="'./property-details.html?id=' + item.id" class="block h-full w-full focus:outline-none">
+                <img
+                  :src="item.primaryImage"
+                  :alt="item.title + ' — ' + item.location"
+                  @load="markLoaded()"
+                  :class="loaded ? 'opacity-100' : 'opacity-0'"
+                  class="h-full w-full object-cover transition-all duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                />
+              </a>
+
+              <span
+                class="pointer-events-none absolute left-3.5 top-3.5 z-20 px-2.5 py-1 text-[9px] font-medium uppercase leading-[13.5px] tracking-[1.62px] text-white"
+                :class="item.badgeColor === 'crimson' ? 'bg-badge-crimson' : 'bg-brand-blue'"
+                x-text="item.status"
+              ></span>
+
+              <button
+                type="button"
+                @click.stop="$store.app.toggleSaved(item.id, item.title)"
+                :aria-label="$store.app.isSaved(item.id) ? 'Remove from shortlist' : 'Save residence'"
+                class="absolute right-3.5 top-3.5 z-20 flex h-8 w-8 items-center justify-center rounded-full border border-ivory/20 bg-black/85 text-white transition hover:border-white"
+              >
+                <svg
+                  class="h-3.5 w-3.5 transition-colors"
+                  :class="$store.app.isSaved(item.id) ? 'fill-badge-crimson text-badge-crimson' : 'fill-none text-white'"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="p-5">
+              <div class="price-tag-mono" x-text="item.priceFormatted"></div>
+
+              <div class="mt-3.5 flex items-center justify-between text-[10px] font-normal uppercase leading-[15px] tracking-[2px] text-muted">
+                <span x-text="item.location"></span>
+                <span x-text="item.type"></span>
+              </div>
+
+              <h3 class="mt-1.5 text-[24px] font-normal leading-[32px] text-white transition-colors group-hover:text-accent-blue">
+                <a :href="'./property-details.html?id=' + item.id" x-text="item.title"></a>
+              </h3>
+
+              <div class="mt-4 flex items-center justify-between border-t border-ivory/10 pt-3.5">
+                <div class="flex items-center gap-3.5 text-[11px] text-muted">
+                  <span class="inline-flex items-center gap-1.5 font-bold text-white">
+                    <span x-text="item.bedrooms"></span>
+                    <img src="./assets/icons/icon-bed.svg" alt="Bedrooms" width="16" height="16" class="h-4 w-4" />
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 font-bold text-white">
+                    <span x-text="item.bathrooms"></span>
+                    <img src="./assets/icons/icon-bath.svg" alt="Bathrooms" width="12" height="12" class="h-3 w-3" />
+                  </span>
+                  <span>
+                    <span class="text-muted" x-text="item.areaFormatted.replace(' sq. ft', '')"></span>
+                    <span class="text-white"> sq. ft</span>
+                  </span>
+                </div>
+
+                <a
+                  :href="'./property-details.html?id=' + item.id"
+                  class="text-[10px] font-semibold uppercase tracking-[2px] text-white transition hover:text-accent-blue"
+                >
+                  MORE ⟶
+                </a>
+              </div>
+            </div>
+          </article>
+        </template>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div
+        x-cloak
+        x-show="!isLoading && filteredProperties.length === 0"
+        class="mt-10 rounded-[10px] border border-border-subtle bg-surface p-12 text-center"
+      >
+        <p class="font-serif text-3xl text-white">No residences match your search.</p>
+        <button type="button" @click="resetFilters()" class="btn-primary-center mt-5">
+          View All Residences
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         REVIEW SECTION (Happy Clients — Equal-Height, Contained Offset Cards)
+         ===================================================================== -->
+    <section id="reviews" class="reveal-on-scroll mx-auto max-w-[1220px] px-5 pb-24 sm:px-8 lg:pb-32">
+      <div class="mx-auto flex max-w-[300px] flex-col items-center text-center">
+        <h2 class="font-serif text-[48px] font-normal leading-[56px] tracking-[-1.6px] text-white">
+          Happy Clients
+        </h2>
+        <div class="mt-2 flex items-center gap-1.5 text-[12px] uppercase tracking-[0.06em] text-white">
+          <span>4.9 / 5</span>
+          <img src="./assets/icons/star-rating.svg" alt="Star" width="14" height="14" class="h-3.5 w-3.5" />
+          <span class="ml-1 text-white/90">RATINGS FROM OUR CUSTOMERS</span>
+        </div>
+        <img
+          src="./assets/icons/brush-underline.svg"
+          alt=""
+          width="277"
+          height="10"
+          class="mt-3 w-[277px] max-w-full"
+          aria-hidden="true"
+        />
+      </div>
+
+      <!-- 3 Equal-Height Double-Bordered Offset Cards -->
+      <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3 lg:gap-10 items-stretch">
+        <template x-for="(rev, rIdx) in reviews" :key="rev.id">
+          <div class="review-card-shell reveal-item" :style="'--reveal-delay:' + ((rIdx + 1) * 90) + 'ms'">
+            <div class="review-card-body flex min-h-[224px] flex-col justify-between p-6 sm:p-7">
+              <div class="flex items-center justify-center gap-0.5" :aria-label="rev.rating + ' out of 5 stars'">
+                <img src="./assets/icons/star-full.svg" alt="" width="21" height="21" class="h-[21px] w-[21px]" />
+                <img src="./assets/icons/star-full.svg" alt="" width="21" height="21" class="h-[21px] w-[21px]" />
+                <img src="./assets/icons/star-full.svg" alt="" width="21" height="21" class="h-[21px] w-[21px]" />
+                <img src="./assets/icons/star-full.svg" alt="" width="21" height="21" class="h-[21px] w-[21px]" />
+                <img
+                  :src="rev.rating < 5 ? './assets/icons/star-half.svg' : './assets/icons/star-full.svg'"
+                  alt=""
+                  width="21"
+                  height="21"
+                  class="h-[21px] w-[21px]"
+                />
+              </div>
+
+              <p class="mt-5 flex-1 text-[12px] italic leading-[19px] text-white/95" x-text="rev.quote"></p>
+
+              <p class="mt-5 text-[12px] font-bold text-white">
+                <span x-text="rev.author"></span>
+                <span class="mx-1 font-normal text-muted">|</span>
+                <span x-text="rev.role"></span>
+              </p>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <div class="mt-10 flex justify-end">
+        <a href="#about-us" class="group inline-flex items-center gap-1.5 text-xs text-white transition hover:text-accent-blue">
+          <span>View All Reviews</span>
+          <img src="./assets/icons/arrow-up-right.svg" alt="" width="13" height="13" class="icon-diag-nudge h-[13px] w-[13px]" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BOOKINGS SECTION (Figma node 18:281 — Darkened Overlay + Custom Residence Dropdown)
+         ===================================================================== -->
+    <section id="contact" class="reveal-on-scroll relative z-20 w-full">
+      <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <img
+          :src="heroMedia.bookingsBg"
+          alt=""
+          class="h-full w-full object-cover"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/72 to-black/85"></div>
+      </div>
+
+      <div class="relative z-10 mx-auto max-w-[1440px] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+        <div class="rounded-[12px] border border-white/15 bg-[#0E0E0C]/75 p-6 shadow-editorial backdrop-blur-md sm:p-10">
+          <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <h2 class="text-[32px] sm:text-[36px] font-medium leading-[40px] text-white">
+                  Book an Inspection.
+                </h2>
+                <p class="mt-2.5 text-[13px] text-white/90">
+                  Schedule a private in-person or virtual tour.
+                </p>
+              </div>
+
+              <div class="mt-8 border-t border-ivory/15 pt-5 space-y-2">
+                <p class="inline-flex items-center gap-1.5 text-xs font-medium text-white">
+                  <span>Excellent Tour Experience..</span>
+                  <img src="./assets/icons/icon-shimmer.svg" alt="" width="16" height="16" class="h-4 w-4" aria-hidden="true" />
+                </p>
+                <p class="text-xs text-white/90">
+                  +(968) 7288-1259 &middot; 1of1property@gmail.com
+                </p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <template x-if="!inquirySuccess">
+                <form @submit.prevent="submitQuickInquiry()" novalidate class="space-y-5">
+                  <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div>
+                      <label for="booking-name" class="block text-[11px] font-semibold uppercase tracking-[2px] text-white">
+                        NAME *
+                      </label>
+                      <input
+                        id="booking-name"
+                        type="text"
+                        x-model="inquiryForm.fullName"
+                        placeholder="Full Name"
+                        class="input-glass mt-1.5"
+                      />
+                      <p x-show="inquiryErrors.fullName" x-text="inquiryErrors.fullName" class="mt-1 text-[11px] text-red-400"></p>
+                    </div>
+
+                    <div>
+                      <label for="booking-email" class="block text-[11px] font-semibold uppercase tracking-[2px] text-white">
+                        EMAIL *
+                      </label>
+                      <input
+                        id="booking-email"
+                        type="email"
+                        x-model="inquiryForm.email"
+                        placeholder="name@domain.com"
+                        class="input-glass mt-1.5"
+                      />
+                      <p x-show="inquiryErrors.email" x-text="inquiryErrors.email" class="mt-1 text-[11px] text-red-400"></p>
+                    </div>
+
+                    <!-- Redesigned Accessible Custom Residence Dropdown -->
+                    <div
+                      class="relative"
+                      @click.away="closeResidenceDropdown(false)"
+                    >
+                      <label id="booking-residence-label" for="booking-residence-trigger" class="block text-[11px] font-semibold uppercase tracking-[2px] text-ivory">
+                        RESIDENCE
+                      </label>
+                      <button
+                        id="booking-residence-trigger"
+                        x-ref="residenceTrigger"
+                        type="button"
+                        role="combobox"
+                        aria-haspopup="listbox"
+                        :aria-expanded="residenceDropdownOpen"
+                        aria-controls="booking-residence-listbox"
+                        aria-labelledby="booking-residence-label booking-residence-trigger"
+                        @click="toggleResidenceDropdown()"
+                        @keydown.arrow-down.prevent="handleResidenceKeydown($event)"
+                        @keydown.arrow-up.prevent="handleResidenceKeydown($event)"
+                        @keydown.home.prevent="handleResidenceKeydown($event)"
+                        @keydown.end.prevent="handleResidenceKeydown($event)"
+                        @keydown.enter.prevent.stop="handleResidenceKeydown($event)"
+                        @keydown.space.prevent.stop="handleResidenceKeydown($event)"
+                        @keydown.escape.prevent="closeResidenceDropdown(true)"
+                        @keydown.tab="closeResidenceDropdown(false)"
+                        @keyup.space.prevent
+                        :class="residenceDropdownOpen ? 'border-white/60 bg-black/75' : ''"
+                        class="input-glass mt-1.5 flex items-center justify-between gap-2 text-left cursor-pointer"
+                      >
+                        <span class="truncate font-medium text-white" x-text="selectedResidenceObj ? selectedResidenceObj.title : 'Select Residence'"></span>
+                        <svg
+                          class="h-3.5 w-3.5 shrink-0 text-white/75 transition-transform duration-200"
+                          :class="residenceDropdownOpen ? 'rotate-180 text-white' : ''"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          aria-hidden="true"
+                        >
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </button>
+
+                      <ul
+                        id="booking-residence-listbox"
+                        role="listbox"
+                        aria-labelledby="booking-residence-label"
+                        x-cloak
+                        x-show="residenceDropdownOpen"
+                        x-transition:enter="transition ease-out duration-150"
+                        x-transition:enter-start="opacity-0 -translate-y-1.5 scale-[0.98]"
+                        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                        x-transition:leave="transition ease-in duration-100"
+                        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                        x-transition:leave-end="opacity-0 -translate-y-1.5 scale-[0.98]"
+                        class="residence-listbox absolute left-0 right-0 sm:left-auto sm:right-0 top-full z-40 mt-2 w-full sm:w-[300px] max-h-[260px] sm:max-h-[380px] overflow-y-auto rounded-[12px] border border-white/20 bg-obsidian p-1.5 shadow-[0_24px_56px_rgba(0,0,0,0.92)]"
+                      >
+                        <template x-for="(p, idx) in properties" :key="p.id">
+                          <li
+                            role="option"
+                            :id="'residence-opt-' + p.id"
+                            :aria-selected="inquiryForm.preferredResidence === p.id"
+                            @click="selectResidenceOption(p.id, true)"
+                            @mouseenter="residenceHighlightedIndex = idx"
+                            :class="[
+                              inquiryForm.preferredResidence === p.id
+                                ? 'bg-brand-blue/20 border-brand-blue/50 text-white'
+                                : residenceHighlightedIndex === idx
+                                  ? 'bg-white/10 border-transparent text-white'
+                                  : 'border-transparent text-white/85 hover:bg-white/10'
+                            ]"
+                            class="flex cursor-pointer items-center justify-between gap-3 rounded-[8px] border px-3 py-2.5 transition-colors duration-150"
+                          >
+                            <div class="min-w-0">
+                              <p class="truncate text-xs font-medium text-white" x-text="p.title"></p>
+                              <p class="mt-0.5 truncate text-[10px] uppercase tracking-[1.4px] text-muted" x-text="p.location"></p>
+                            </div>
+                            <div class="flex shrink-0 items-center gap-2">
+                              <span class="font-mono text-[10px] text-ivory/80" x-text="p.priceFormatted"></span>
+                              <svg
+                                x-show="inquiryForm.preferredResidence === p.id"
+                                class="h-3.5 w-3.5 text-accent-blue"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                stroke-width="2.4"
+                                aria-hidden="true"
+                              >
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                              </svg>
+                            </div>
+                          </li>
+                        </template>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="flex justify-end pt-2">
+                    <button type="submit" :disabled="inquirySubmitting" class="btn-primary w-full sm:w-[342px]">
+                      <span x-text="inquirySubmitting ? 'SCHEDULING...' : 'REQUEST VIEWING'"></span>
+                      <span aria-hidden="true">⟶</span>
+                    </button>
+                  </div>
+                </form>
+              </template>
+
+              <template x-if="inquirySuccess">
+                <div class="rounded-[10px] border border-white/20 bg-obsidian/90 p-6 text-center">
+                  <span class="inline-block rounded-full bg-brand-blue px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white" x-text="inquiryReference"></span>
+                  <h3 class="mt-3 font-serif text-3xl text-white">Inspection Request Received</h3>
+                  <p class="mt-1 text-xs text-muted">
+                    Our advisor will reach out to <strong class="text-white" x-text="inquiryForm.email"></strong> regarding <strong class="text-white" x-text="selectedResidenceObj ? selectedResidenceObj.title : 'your selected residence'"></strong>.
+                  </p>
+                  <button type="button" @click="inquirySuccess = false" class="btn-outline-editorial mt-5 px-5 py-2 text-[10px]">
+                    Book Another Viewing
+                  </button>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ABOUT US SECTION — Prominent Headline + Animated Value Icons
+         ===================================================================== -->
+    <section id="about-us" class="reveal-on-scroll mx-auto max-w-[1440px] px-5 py-24 sm:px-8 sm:py-28 lg:px-12 lg:py-36">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-start">
+        <div class="reveal-item reveal-delay-1 lg:col-span-6">
+          <div class="flex items-center gap-3.5">
+            <span class="h-[2px] w-14 bg-accent-blue" aria-hidden="true"></span>
+            <p class="text-sm sm:text-base lg:text-[18px] font-semibold uppercase tracking-[0.26em] text-accent-blue">
+              ABOUT 1 OF 1 PROPERTY
+            </p>
+          </div>
+
+          <h2 class="mt-4 font-serif text-4xl font-normal leading-[1.03] tracking-[-0.015em] text-white sm:text-5xl lg:text-[60px]">
+            Singular Homes.<br />Honest Counsel. Built to Endure.
+          </h2>
+
+          <p class="mt-6 text-sm leading-[1.85] text-muted-warm">
+            At <strong class="font-medium text-white">1 OF 1 PROPERTY</strong>, we believe an extraordinary home should never feel ordinary or rushed. For more than twelve years, we have represented rare architectural residences across Muscat and premier coastal enclaves—pairing discerning buyers and homeowners with properties defined by natural light, enduring materials, and quiet craftsmanship.
+          </p>
+
+          <p class="mt-4 text-sm leading-[1.85] text-muted">
+            Every recommendation begins with rigorous due diligence. From inspecting structural integrity to navigating complex negotiations with complete transparency, our partners protect your time, privacy, and long-term value at every step of the journey.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#residences" class="btn-outline-editorial">Explore Residences</a>
+            <a href="./register.html" class="group inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[2px] text-white transition hover:text-accent-blue">
+              <span>Join Private Registry</span>
+              <span aria-hidden="true" class="icon-arrow-nudge">⟶</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-1 gap-5">
+          <div class="group reveal-item reveal-delay-1 rounded-[12px] border border-border-subtle bg-surface p-6 transition-all duration-300 hover:border-white/30 hover:-translate-y-0.5">
+            <div class="flex items-start gap-4">
+              <div class="section-icon-badge flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent-blue/40 bg-accent-blue/10 text-accent-blue">
+                <svg class="section-icon-svg h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[2px] text-white">01 &middot; Curated Over Crowded</h3>
+                <p class="mt-2 text-xs leading-[1.75] text-muted">
+                  We represent a strictly limited portfolio of architecturally significant residences rather than mass-market listings, ensuring each property receives dedicated focus.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="group reveal-item reveal-delay-2 rounded-[12px] border border-border-subtle bg-surface p-6 transition-all duration-300 hover:border-white/30 hover:-translate-y-0.5">
+            <div class="flex items-start gap-4">
+              <div class="section-icon-badge section-icon-badge-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent-blue/40 bg-accent-blue/10 text-accent-blue">
+                <svg class="section-icon-svg h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[2px] text-white">02 &middot; Transparent Advisory</h3>
+                <p class="mt-2 text-xs leading-[1.75] text-muted">
+                  From honest walkthrough assessments to clear closing timelines, our advisors speak plainly so you make confident decisions without pressure or surprises.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="group reveal-item reveal-delay-3 rounded-[12px] border border-border-subtle bg-surface p-6 transition-all duration-300 hover:border-white/30 hover:-translate-y-0.5">
+            <div class="flex items-start gap-4">
+              <div class="section-icon-badge section-icon-badge-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-accent-blue/40 bg-accent-blue/10 text-accent-blue">
+                <svg class="section-icon-svg h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-sm font-semibold uppercase tracking-[2px] text-white">03 &middot; Discreet &amp; Lasting Value</h3>
+                <p class="mt-2 text-xs leading-[1.75] text-muted">
+                  Whether acquiring a private sanctuary or transitioning an estate, we uphold strict client confidentiality and focus on timeless architectural equity.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER (Figma node 18:354 — Dashed Borders + Clean Links + Large Logo)
+       ===================================================================== -->
+  <footer class="border-t border-dashed border-border-dashed bg-obsidian font-footer">
+    <div class="mx-auto max-w-[1160px] px-5 pt-20 pb-14 sm:px-8">
+      <div class="grid grid-cols-1 gap-12 sm:grid-cols-3">
+        <div>
+          <h3 class="text-[15px] font-bold uppercase tracking-[2.4px] text-white">QUICK LINKS</h3>
+          <ul class="mt-6 space-y-4 text-[14px] tracking-[2px] text-white/90">
+            <li><a href="#residences" class="hover:text-accent-blue transition">Blogs</a></li>
+            <li><a href="#about-us" class="hover:text-accent-blue transition">Benefits for Customers</a></li>
+            <li><a href="#reviews" class="hover:text-accent-blue transition">Why buy from us?</a></li>
+            <li><a href="#contact" class="hover:text-accent-blue transition">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-[15px] font-bold uppercase tracking-[2.4px] text-white">HELP &amp; SUPPORT</h3>
+          <ul class="mt-6 space-y-4 text-[14px] tracking-[2px] text-white/90">
+            <li><a href="./property-details.html" class="hover:text-accent-blue transition">Services</a></li>
+            <li><a href="mailto:1of1property@gmail.com" class="hover:text-accent-blue transition">Email Support</a></li>
+            <li><a href="#contact" class="hover:text-accent-blue transition">Submit Feedback</a></li>
+            <li><a href="tel:+96872881259" class="hover:text-accent-blue transition">Call Center</a></li>
+          </ul>
+        </div>
+
+        <div class="flex items-start gap-6 sm:justify-end">
+          <p class="pt-6 text-xs font-medium text-white">Connect with us</p>
+          <div class="grid grid-cols-2 gap-3">
+            <a href="#contact" aria-label="Facebook" class="social-icon-link">
+              <img src="./assets/icons/social-facebook.svg" alt="Facebook" width="40" height="40" class="h-10 w-10" />
+            </a>
+            <a href="#contact" aria-label="LinkedIn" class="social-icon-link">
+              <img src="./assets/icons/social-linkedin.svg" alt="LinkedIn" width="40" height="40" class="h-10 w-10" />
+            </a>
+            <a href="#contact" aria-label="X Twitter" class="social-icon-link">
+              <img src="./assets/icons/social-x.svg" alt="X" width="40" height="40" class="h-10 w-10" />
+            </a>
+            <a href="#contact" aria-label="Instagram" class="social-icon-link">
+              <img src="./assets/icons/social-instagram.svg" alt="Instagram" width="40" height="40" class="h-10 w-10" />
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 text-center">
+        <p class="text-[10px] uppercase tracking-[2.4px] text-stone">
+          &copy; 2026 &middot; ARCHITECTURE / PRIVACY POLICY / TERMS &amp; CONDITIONS
+        </p>
+      </div>
+    </div>
+
+    <!-- Dashed Bottom Divider + Brand Signature Bar -->
+    <div class="border-t border-dashed border-muted/35">
+      <div class="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-8 px-5 py-12 sm:px-8 lg:flex-row lg:items-center">
+        <a href="./index.html" class="flex items-center gap-5">
+          <img
+            src="./assets/icons/logo-icon-footer.svg"
+            alt="1 OF 1 PROPERTY Emblem"
+            width="78"
+            height="78"
+            class="h-16 w-16 sm:h-[74px] sm:w-[74px] shrink-0"
+          />
+          <div class="flex flex-col">
+            <span class="text-[32px] sm:text-[38px] font-semibold leading-[38px] tracking-[4.48px] text-white">1 OF 1</span>
+            <span class="mt-1 text-[18px] sm:text-[21px] font-medium leading-[16px] tracking-[3.04px] text-white">PROPERTY</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-5">
+          <span class="hidden sm:block h-px w-12 bg-muted" aria-hidden="true"></span>
+          <p class="text-[12px] sm:text-[13px] font-medium uppercase leading-[18px] tracking-[1.98px] text-muted">
+            ARCHITECTURE<br />
+            FOR A BRIGHTER TOMORROW
+          </p>
+        </div>
+
+        <p class="max-w-[300px] text-[13px] leading-[19.5px] tracking-[0.8px] text-muted">
+          Curated architectural residences shaped by natural light, raw stone, and lasting human value.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

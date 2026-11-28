@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — 1 OF 1 PROPERTY</title>
+  <meta name="description" content="Register with 1 OF 1 PROPERTY." />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/logo-icon-header.svg" />
+  <style>html,body{background:#000;color:#fff;margin:0}[x-cloak]{display:none!important}#site-preloader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#000}</style>
+  <noscript><style>#site-preloader{display:none!important}</style></noscript>
+  <link rel="stylesheet" href="/css/input.css" />
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body x-data="registerPage" class="min-h-screen flex items-center justify-center bg-canvas px-4 py-8 text-white antialiased selection:bg-brand-blue selection:text-white">
+
+  <!-- Isolated Initial Page Preloader (Registration Screen Only) -->
+  <div id="site-preloader" class="site-preloader" role="status" aria-label="Loading 1 OF 1 PROPERTY">
+    <!-- From Uiverse.io by aryamitra06 -->
+    <div class="loader">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('site-preloader');
+      if (!el) return;
+      var dismissed = false;
+      var start = Date.now();
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var minMs = reduced ? 150 : 1250;
+      function dismiss() {
+        if (dismissed) return;
+        dismissed = true;
+        var wait = Math.max(0, minMs - (Date.now() - start));
+        window.setTimeout(function () {
+          el.classList.add('is-hidden');
+          window.setTimeout(function () {
+            if (el && el.parentNode) el.parentNode.removeChild(el);
+          }, 520);
+        }, wait);
+      }
+      if (document.readyState === 'complete') {
+        dismiss();
+      } else {
+        window.addEventListener('load', dismiss, { once: true });
+        document.addEventListener('DOMContentLoaded', function () {
+          window.setTimeout(dismiss, reduced ? 160 : 1350);
+        }, { once: true });
+      }
+      window.setTimeout(dismiss, 3200);
+    })();
+  </script>
+
+  <!-- Global Toast Notification -->
+  <div
+    x-cloak
+    x-show="$store.app.toast.visible"
+    x-transition
+    class="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-full border border-white/20 bg-surface px-5 py-3 text-xs tracking-[0.14em] text-white shadow-editorial"
+    role="status"
+    aria-live="polite"
+  >
+    <span class="h-2 w-2 rounded-full bg-brand-blue"></span>
+    <span x-text="$store.app.toast.message"></span>
+  </div>
+
+  <!-- DISTRACTION-FREE REGISTRATION CARD (No Main Header or Footer) -->
+  <main class="w-full max-w-[1060px]">
+    <div class="grid grid-cols-1 overflow-hidden rounded-[15px] border border-border-subtle bg-surface lg:grid-cols-12 shadow-editorial">
+      <!-- Left Architectural Image Panel -->
+      <div class="relative flex flex-col justify-between overflow-hidden bg-obsidian p-7 sm:p-10 lg:col-span-5 min-h-[280px] lg:min-h-[580px]">
+        <img
+          :src="panelImage"
+          alt="Modern Mallorca Villa"
+          class="absolute inset-0 h-full w-full object-cover opacity-90"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/38 to-black/45"></div>
+
+        <div class="relative z-10">
+          <a href="./index.html" class="group inline-flex items-center gap-3 focus:outline-none" aria-label="Back to 1 OF 1 Home">
+            <img src="./assets/icons/logo-icon-header.svg" alt="1 OF 1 PROPERTY" width="38" height="31" class="h-8 w-auto transition-transform duration-200 group-hover:scale-105" />
+            <div class="flex flex-col">
+              <span class="text-sm font-semibold leading-4 tracking-[3.5px] text-white">1 OF 1</span>
+              <span class="text-[8px] font-medium tracking-[2.6px] text-white/85">PROPERTY</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="relative z-10 mt-auto pt-16 pb-4">
+          <h1 class="hero-display-title text-4xl sm:text-[52px] uppercase text-white drop-shadow-[0_2px_16px_rgba(0,0,0,0.65)]">
+            PLACES<br />PEOPLE<br />BELONG.
+          </h1>
+        </div>
+
+        <div class="relative z-10 flex items-center justify-between border-t border-ivory/25 pt-4 text-[9px] uppercase tracking-[2px] text-white/75">
+          <span>1 OF 1 PROPERTY</span>
+          <span>EST. 2026</span>
+        </div>
+      </div>
+
+      <!-- Right Concise Registration Form -->
+      <div class="flex flex-col justify-center p-6 sm:p-12 lg:col-span-7 lg:p-14">
+        <div class="mx-auto w-full max-w-md">
+          <a href="./index.html" class="text-[10px] uppercase tracking-[2px] text-muted transition hover:text-white">&larr; Home</a>
+          <h2 class="mt-3 font-serif text-4xl text-white">Create Account</h2>
+
+          <template x-if="!registrationSuccess">
+            <form @submit.prevent="submitRegistration()" novalidate class="mt-6 space-y-4">
+              <div>
+                <label for="reg-fullname" class="block text-[10px] font-semibold uppercase tracking-[2px] text-white">Full Name *</label>
+                <input
+                  id="reg-fullname"
+                  type="text"
+                  autocomplete="name"
+                  x-model="fullName"
+                  @blur="validateField('fullName')"
+                  @input="if (touched.fullName) validateField('fullName')"
+                  placeholder="Clara Lindqvist"
+                  class="input-figma mt-1.5 py-2.5"
+                  :class="errors.fullName ? 'border-badge-crimson' : ''"
+                />
+                <p x-show="errors.fullName" x-text="errors.fullName" class="mt-1 text-xs text-red-400" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="reg-email" class="block text-[10px] font-semibold uppercase tracking-[2px] text-white">Email *</label>
+                <input
+                  id="reg-email"
+                  type="email"
+                  autocomplete="email"
+                  x-model="email"
+                  @blur="validateField('email')"
+                  @input="if (touched.email) validateField('email')"
+                  placeholder="name@domain.com"
+                  class="input-figma mt-1.5 py-2.5"
+                  :class="errors.email ? 'border-badge-crimson' : ''"
+                />
+                <p x-show="errors.email" x-text="errors.email" class="mt-1 text-xs text-red-400" role="alert"></p>
+              </div>
+
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="reg-password" class="block text-[10px] font-semibold uppercase tracking-[2px] text-white">Password *</label>
+                  <div class="relative mt-1.5">
+                    <input
+                      id="reg-password"
+                      :type="showPassword ? 'text' : 'password'"
+                      autocomplete="new-password"
+                      x-model="password"
+                      @blur="validateField('password')"
+                      @input="validateField('password')"
+                      placeholder="Min. 8 chars"
+                      class="input-figma pr-14 py-2.5"
+                      :class="errors.password ? 'border-badge-crimson' : ''"
+                    />
+                    <button type="button" @click="showPassword = !showPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-semibold uppercase tracking-[1.6px] text-muted hover:text-white" x-text="showPassword ? 'HIDE' : 'SHOW'"></button>
+                  </div>
+                  <p x-show="errors.password" x-text="errors.password" class="mt-1 text-xs text-red-400" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="reg-confirm-password" class="block text-[10px] font-semibold uppercase tracking-[2px] text-white">Confirm *</label>
+                  <div class="relative mt-1.5">
+                    <input
+                      id="reg-confirm-password"
+                      :type="showConfirmPassword ? 'text' : 'password'"
+                      autocomplete="new-password"
+                      x-model="confirmPassword"
+                      @blur="validateField('confirmPassword')"
+                      @input="if (touched.confirmPassword) validateField('confirmPassword')"
+                      placeholder="Repeat password"
+                      class="input-figma pr-14 py-2.5"
+                      :class="errors.confirmPassword ? 'border-badge-crimson' : ''"
+                    />
+                    <button type="button" @click="showConfirmPassword = !showConfirmPassword" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-semibold uppercase tracking-[1.6px] text-muted hover:text-white" x-text="showConfirmPassword ? 'HIDE' : 'SHOW'"></button>
+                  </div>
+                  <p x-show="errors.confirmPassword" x-text="errors.confirmPassword" class="mt-1 text-xs text-red-400" role="alert"></p>
+                </div>
+              </div>
+
+              <!-- Compact Strength Bar -->
+              <div class="rounded-[10px] border border-white/10 bg-obsidian/70 p-2.5">
+                <div class="flex items-center justify-between text-[10px] uppercase tracking-[1.6px]">
+                  <span class="text-muted">Strength</span>
+                  <span class="text-white" x-text="passwordStrength.label"></span>
+                </div>
+                <div class="mt-1.5 grid grid-cols-4 gap-1.5 h-1">
+                  <template x-for="step in 4" :key="step">
+                    <div class="h-full rounded-full transition-colors duration-200" :class="passwordStrength.score >= step ? passwordStrength.colorClass : 'bg-white/10'"></div>
+                  </template>
+                </div>
+              </div>
+
+              <div>
+                <label class="flex cursor-pointer items-center gap-2.5 text-xs text-muted">
+                  <input type="checkbox" x-model="acceptTerms" @change="validateField('acceptTerms')" class="h-4 w-4 rounded border-border-subtle bg-surface-input accent-brand-blue" />
+                  <span>Accept Terms &amp; Privacy Policy *</span>
+                </label>
+                <p x-show="errors.acceptTerms" x-text="errors.acceptTerms" class="mt-1 text-xs text-red-400" role="alert"></p>
+              </div>
+
+              <button type="submit" :disabled="isSubmitting" class="btn-primary w-full py-3.5">
+                <span x-text="isSubmitting ? 'CREATING...' : 'CREATE ACCOUNT'"></span>
+                <span aria-hidden="true">⟶</span>
+              </button>
+
+              <div class="border-t border-white/10 pt-4 text-center text-xs text-muted">
+                Have an account?
+                <a href="./login.html" class="ml-1 font-semibold uppercase tracking-[1.8px] text-white hover:text-accent-blue">
+                  Sign In ⟶
+                </a>
+              </div>
+            </form>
+          </template>
+
+          <template x-if="registrationSuccess">
+            <div class="mt-6 rounded-[10px] border border-white/15 bg-obsidian p-6">
+              <span class="inline-block bg-brand-blue px-3 py-1 text-[9px] font-semibold uppercase tracking-[2px] text-white">ACCOUNT CREATED</span>
+              <h3 class="mt-3 font-serif text-3xl text-white">
+                Welcome, <span x-text="fullName"></span>
+              </h3>
+              <div class="mt-5 flex flex-col gap-3">
+                <a href="./index.html#residences" class="btn-primary w-full">
+                  <span>Explore Residences</span>
+                  <span aria-hidden="true">⟶</span>
+                </a>
+                <a href="./property-details.html" class="btn-outline-editorial w-full py-2.5 text-[10px]">View Featured Property</a>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
+  </main>
+
+</body>
+</html>
